@@ -43,7 +43,9 @@ Pathfinder retrieves relevant text chunks from a Qdrant vector store, injects th
 ### Prerequisites
 
 - **Python 3.12+**
-- A running **Qdrant** instance (or use Docker Compose below)
+- A running **Qdrant 1.18.x** server (or use Docker Compose below) — `qdrant-client`
+  is pinned to the matching 1.18.x line and logs a compatibility warning on connect
+  if the server is a different minor version, so upgrade the two together
 - A **Google Gemini API key** — or a self-hosted model endpoint
 
 ### 1. Clone & install
@@ -117,7 +119,12 @@ This starts:
 | `qdrant`       | 6333  | Qdrant REST API          |
 | `qdrant`       | 6334  | Qdrant gRPC              |
 
-Qdrant data is persisted in a named Docker volume (`qdrant_data`).
+Qdrant is pinned to `qdrant/qdrant:v1.18.3`. Bumping it to a new **minor** version
+means bumping `qdrant-client` in `requirements.txt` to match.
+
+Qdrant data is persisted in a named Docker volume (`qdrant_data`). Storage written
+by an older Qdrant is upgraded in place on first start and is **not** downgrade-safe,
+so back up the volume before changing the image tag on an existing deployment.
 
 ---
 

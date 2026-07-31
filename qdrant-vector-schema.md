@@ -10,6 +10,10 @@ The pipeline crawls websites, splits page content into overlapping text chunks, 
 
 ## Qdrant Connection
 
+Targets **Qdrant server 1.18.x** with `qdrant-client` 1.18.x. The query APIs shown
+below (`query_points`, `scroll`, `Filter`/`FieldCondition`) are unchanged from the
+1.12–1.17 client lines, so existing consumer code needs no edits — only the pin.
+
 | Parameter       | Default            | Env Variable       |
 | --------------- | ------------------ | ------------------ |
 | Host            | `localhost`        | `QDRANT_HOST`      |
