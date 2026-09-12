@@ -1,0 +1,33 @@
+# Secrets — gitignore does not apply to the Docker build context
+.env
+.env.*
+!.env.example
+
+# VCS and CI
+.git
+.github
+.gitignore
+
+# Python artefacts and virtualenvs
+__pycache__
+*.pyc
+*.pyo
+.venv
+venv
+.mypy_cache
+.ruff_cache
+.pytest_cache
+dist
+*.egg-info
+
+# Docker files are not needed inside the image
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Docs and editor files
+*.md
+LICENSE
+.vscode
+.idea
+.DS_Store
