@@ -3,9 +3,9 @@ Qdrant retriever service — searches the vector store with optional
 domain / URL filtering and returns ranked chunks with metadata.
 """
 
-from qdrant_client import QdrantClient
-from qdrant_client.models import Filter, FieldCondition, MatchAny, MatchValue, MatchText
 from langchain_core.embeddings import Embeddings
+from qdrant_client import QdrantClient
+from qdrant_client.models import FieldCondition, Filter, MatchAny, MatchText, MatchValue
 
 from app.config import Settings
 from app.models.schemas import Source

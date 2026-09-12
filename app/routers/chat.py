@@ -4,7 +4,6 @@ Chat router — /api/chat and /api/domains endpoints.
 
 from fastapi import APIRouter, HTTPException
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
-from langchain_core.prompts import ChatPromptTemplate
 
 from app.config import get_settings
 from app.dependencies import get_embeddings, get_llm, get_pg_pool, get_qdrant

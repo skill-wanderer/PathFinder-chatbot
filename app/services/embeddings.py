@@ -5,6 +5,7 @@ app stays provider-agnostic.
 """
 
 from langchain_core.embeddings import Embeddings
+
 from app.config import Settings
 
 
