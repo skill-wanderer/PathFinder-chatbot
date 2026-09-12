@@ -4,6 +4,7 @@ Returns a LangChain BaseChatModel so chains stay provider-agnostic.
 """
 
 from langchain_core.language_models.chat_models import BaseChatModel
+
 from app.config import Settings
 
 
